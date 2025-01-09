@@ -22,7 +22,7 @@ info:
     Once articles are detected and the "Pay" button is pressed to initiate the checkout, 
     `setBasket` will be sent. 
     The register can optionally report actual article prices after recalculation based
-    on guest identification using `updateBasket` at any time.
+    on guest identification using `basketUpdate` at any time.
     If scale articles are detected, they are not send in the initial `setBasket` event. Instead
     they are send individually with the `weighArticle` command, to which the register should *respond*
     with a `articleWeighed` event in a case of success or with a `weighingFailed` event in a case of failure.
@@ -32,7 +32,7 @@ info:
 
     After all articles are added to the basket, the payment is initiated by sending `startPayment`.
     The register can optionally report actual article prices after recalculation based
-    on guest identification using `updateBasket` and should do so before sending `articleWeighed` to 
+    on guest identification using `basketUpdate` and should do so before sending `articleWeighed` to 
     communicate the total price after weighing.
     Finally, it should handle the transaction and 
     *respond* by sending either `paymentSuccess` or `paymentFailure`.
@@ -55,7 +55,7 @@ channels:
       message:
         oneOf:
           - $ref: "#/components/messages/syncArticles"
-          - $ref: "#/components/messages/updateBasket"
+          - $ref: "#/components/messages/basketUpdate"
           - $ref: "#/components/messages/guestAuthenticated"
           - $ref: "#/components/messages/guestRemoved"
           - $ref: "#/components/messages/articleWeighed"
@@ -96,7 +96,7 @@ components:
         priceLookup:
           type: string
           description: >
-            The price lookup code for the article. Whatever identifier is used in the cash register
+            The price lookup code for the article. Whatever identifier is used in the POS
             to identify the price group of articles, such as an article ID.
         price:
           type: number
@@ -383,7 +383,7 @@ components:
                   priceLookup: "3"
                   price: 3.00
 
-    updateBasket:
+    basketUpdate:
       summary: Report a change in article prices in the current basket after guest identification.
       description: >
         The updated prices are used to already show the correct total price to the guest during payment.
@@ -393,7 +393,7 @@ components:
         properties:
           event:
             type: string
-            const: updateBasket
+            const: basketUpdate
           data:
             type: object
             properties:
@@ -407,7 +407,7 @@ components:
         additionalProperties: false
       examples:
         - payload:
-            event: updateBasket
+            event: basketUpdate
             data:
               articles:
                 - id: "a"

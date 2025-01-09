@@ -7,7 +7,7 @@ export interface SyncArticles {
        */
       name: string;
       /**
-       * The price lookup code for the article. Whatever identifier is used in the cash register to identify the price group of articles, such as an article ID.
+       * The price lookup code for the article. Whatever identifier is used in the POS to identify the price group of articles, such as an article ID.
        *
        */
       priceLookup: string;
@@ -45,8 +45,8 @@ export interface SyncArticles {
   };
 }
 
-export interface UpdateBasket {
-  event: "updateBasket";
+export interface BasketUpdate {
+  event: "basketUpdate";
   data: {
     articles: {
       /**
@@ -449,7 +449,7 @@ export type SyncedArticles = {
    */
   name: string;
   /**
-   * The price lookup code for the article. Whatever identifier is used in the cash register to identify the price group of articles, such as an article ID.
+   * The price lookup code for the article. Whatever identifier is used in the POS to identify the price group of articles, such as an article ID.
    *
    */
   priceLookup: string;
@@ -684,7 +684,7 @@ export interface SyncedArticle {
    */
   name: string;
   /**
-   * The price lookup code for the article. Whatever identifier is used in the cash register to identify the price group of articles, such as an article ID.
+   * The price lookup code for the article. Whatever identifier is used in the POS to identify the price group of articles, such as an article ID.
    *
    */
   priceLookup: string;

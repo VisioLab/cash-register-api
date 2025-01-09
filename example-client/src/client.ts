@@ -2,7 +2,7 @@ import _ from "lodash";
 import useCashRegisterStore from "./store";
 import {
     PaymentFailure, PaymentSuccess, StartPayment, Reset, CloseDialog, SetBasket, ShowDialog, SyncArticles, UserInput,
-    ArticleWeighed, WeighingFailed, WeighArticle, ApiError, AddArticles, GuestAuthenticated, GuestRemoved, ApiWarning, UpdateBasket, BasketArticle, ScanArticle, SyncedArticle, I18Ned
+    ArticleWeighed, WeighingFailed, WeighArticle, ApiError, AddArticles, GuestAuthenticated, GuestRemoved, ApiWarning, BasketUpdate, BasketArticle, ScanArticle, SyncedArticle, I18Ned
 } from "./types";
 
 const articles: SyncedArticle[] = [
@@ -64,8 +64,8 @@ export class CashRegister {
     }
 
     async updateBasket() {
-        const message: UpdateBasket = {
-            event: "updateBasket",
+        const message: BasketUpdate = {
+            event: "basketUpdate",
             data: {
                 articles: useCashRegisterStore.getState().basket,
             }
