@@ -30,7 +30,7 @@ const main = async (): Promise<void> => {
                 compile(schema.json(), schema.id(), { bannerComment: "", additionalProperties: false }))
     )
 
-    await fs.writeFile("./src/types.ts", messageTypes.concat(schemaTypes).join("\n"))
+    await fs.writeFile("./src/lib/types.ts", messageTypes.concat(schemaTypes).join("\n"))
 }
 
 main().then(() => console.log('Done'))

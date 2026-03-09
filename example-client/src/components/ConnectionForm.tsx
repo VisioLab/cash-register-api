@@ -1,12 +1,15 @@
+"use client"
+
 import {Button, Card, Stack, TextField} from "@mui/material"
 import {useState} from "react"
-import useCashRegisterStore from "./store"
+import {useRouter} from "next/navigation"
 
 const defaultValues = {
   ipAddress: "127.0.0.1",
 }
 
 const ConnectionForm = () => {
+  const router = useRouter()
   const [formValues, setFormValues] = useState(defaultValues)
   const handleInputChange = (e: {target: {name: string; value: string}}) => {
     const {name, value} = e.target
@@ -18,8 +21,7 @@ const ConnectionForm = () => {
 
   const handleSubmit = (event: {preventDefault: () => void}) => {
     event.preventDefault()
-    console.log(formValues)
-    useCashRegisterStore.setState({ipAddress: formValues.ipAddress})
+    router.push(`/emulator/${encodeURIComponent(formValues.ipAddress)}`)
   }
 
   return (

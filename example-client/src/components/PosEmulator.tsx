@@ -1,9 +1,11 @@
+"use client"
+
 import {Button, Chip, Divider} from "@mui/material"
-import {CashRegister} from "./client"
+import {Pos} from "@/lib/client"
 import Stack from "@mui/material/Stack"
 import Basket from "./Basket"
 import ConnectionState from "./ConnectionState"
-import useCashRegisterStore from "./store"
+import usePosStore from "@/lib/store"
 import {useEffect, useState} from "react"
 import {useShallow} from "zustand/shallow"
 import {HiOutlineRefresh} from "react-icons/hi"
@@ -12,14 +14,14 @@ interface Props {
   ipAddress: string
 }
 
-const CashRegisterSimulator = ({ipAddress}: Props) => {
-  const [cashRegister, setCashRegister] = useState<CashRegister>()
+const PosEmulator = ({ipAddress}: Props) => {
+  const [pos, setPos] = useState<Pos>()
 
   const connect = () => {
     const ws = new WebSocket(
-      ipAddress === "echo" ? "wss://ws.postman-echo.com/raw" : `ws://${ipAddress}/visiolab-cash-register`
+      ipAddress === "echo" ? "wss://ws.postman-echo.com/raw" : `ws://${ipAddress}/visiolab-cash-register`,
     )
-    setCashRegister(new CashRegister(ws))
+    setPos(new Pos(ws))
   }
 
   const reconnect = () => {
@@ -29,15 +31,17 @@ const CashRegisterSimulator = ({ipAddress}: Props) => {
 
   useEffect(() => {
     connect()
-    return () => cashRegister?.ws.close()
+    return () => pos?.ws.close()
   }, [ipAddress])
 
-  const state = useCashRegisterStore(useShallow((s) => ({
-    paymentInProgress: s.paymentInProgress,
-    paymentMethod: s.paymentMethod,
-    qrCodeContent: s.qrCodeContent,
-    surveyResult: s.surveyResult,
-  })))
+  const state = usePosStore(
+    useShallow((s) => ({
+      paymentInProgress: s.paymentInProgress,
+      paymentMethod: s.paymentMethod,
+      qrCodeContent: s.qrCodeContent,
+      surveyResult: s.surveyResult,
+    })),
+  )
   return (
     <Stack direction="row" spacing={6}>
       <Stack spacing={2} sx={{minWidth: 450}}>
@@ -47,34 +51,34 @@ const CashRegisterSimulator = ({ipAddress}: Props) => {
           Reconnect <HiOutlineRefresh />
         </Button>
         <Divider>Actions</Divider>
-        <Button variant="contained" onClick={() => cashRegister?.paymentSuccess()}>
+        <Button variant="contained" onClick={() => pos?.paymentSuccess()}>
           Payment Success
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.paymentFailure()}>
+        <Button variant="contained" onClick={() => pos?.paymentFailure()}>
           Payment Failure
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.updateBasket()}>
+        <Button variant="contained" onClick={() => pos?.updateBasket()}>
           Update Basket
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.articleWeighed()}>
+        <Button variant="contained" onClick={() => pos?.articleWeighed()}>
           Article Weighed
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.weighingFailed()}>
+        <Button variant="contained" onClick={() => pos?.weighingFailed()}>
           Weighing Failed
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.syncArticles()}>
+        <Button variant="contained" onClick={() => pos?.syncArticles()}>
           Sync Articles
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.guestAuthenticated()}>
+        <Button variant="contained" onClick={() => pos?.guestAuthenticated()}>
           Guest Authenticated
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.guestRemoved()}>
+        <Button variant="contained" onClick={() => pos?.guestRemoved()}>
           Guest Removed
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.showDialog()}>
+        <Button variant="contained" onClick={() => pos?.showDialog()}>
           Show Dialog
         </Button>
-        <Button variant="contained" onClick={() => cashRegister?.closeDialog()}>
+        <Button variant="contained" onClick={() => pos?.closeDialog()}>
           Close Dialog
         </Button>
       </Stack>
@@ -103,4 +107,4 @@ const CashRegisterSimulator = ({ipAddress}: Props) => {
   )
 }
 
-export default CashRegisterSimulator
+export default PosEmulator

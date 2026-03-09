@@ -3,6 +3,7 @@ module.exports = {
   env: {
     es6: true,
     node: true,
+    browser: true,
   },
   extends: [
     "eslint:recommended",
@@ -10,20 +11,23 @@ module.exports = {
     "plugin:import/warnings",
     "plugin:import/typescript",
     "plugin:@typescript-eslint/recommended",
-    "prettier"
+    "prettier",
   ],
   parser: "@typescript-eslint/parser",
   parserOptions: {
-    project: ["tsconfig.json", "tsconfig.dev.json"],
+    project: ["tsconfig.json"],
     sourceType: "module",
   },
-  ignorePatterns: [
-    "dist/", // Ignore built files.
-    "vite.config.ts"
-  ],
-  plugins: [
-    "@typescript-eslint",
-    "import",
-  ],
-
-};
+  ignorePatterns: [".next/", "out/", "next.config.ts"],
+  plugins: ["@typescript-eslint", "import"],
+  settings: {
+    "import/resolver": {
+      typescript: {
+        project: "tsconfig.json",
+      },
+    },
+  },
+  rules: {
+    "import/export": "off",
+  },
+}
