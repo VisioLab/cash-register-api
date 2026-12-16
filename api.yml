@@ -45,6 +45,11 @@ info:
     In case of malformed messages or other errors, the register or the scanner
     can send an `error` event. If deprecated events are being received, both
     sides can send a `warning` event.
+
+
+    **Note:** The handshake must send `Connection: Upgrade` without further
+    tokens; values like `Upgrade, Keep-Alive` are rejected. .NET Framework's
+    `ClientWebSocket` sends such a value, so use a different WebSocket client.
 defaultContentType: application/json
 servers:
   visiolab:
