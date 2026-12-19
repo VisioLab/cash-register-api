@@ -1,0 +1,13 @@
+diff --git a/lib/generator.js b/lib/generator.js
+index bf286e6bce6e47fe5cd29bf7fbc7b9aabb05cab0..b5886171537360e60163a0d183ce718cebb3e93a 100644
+--- a/lib/generator.js
++++ b/lib/generator.js
+@@ -3,7 +3,7 @@ const fs = require('fs');
+ const xfs = require('fs.extra');
+ const minimatch = require('minimatch');
+ const filenamify = require('filenamify');
+-const git = require('simple-git');
++const { simpleGit: git } = require('simple-git');
+ const log = require('loglevel');
+ const Arborist = require('@npmcli/arborist');
+ const Config = require('@npmcli/config');

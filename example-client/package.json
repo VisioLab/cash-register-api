@@ -19,6 +19,9 @@
       "@asyncapi/generator>simple-git": "4.0.1",
       "@simple-git/argv-parser@<2.0.1": "2.0.1",
       "minimatch@9.0.3": "9.0.9"
+    },
+    "patchedDependencies": {
+      "@asyncapi/generator@3.5.2": "patches/@asyncapi__generator@3.5.2.patch"
     }
   },
   "scripts": {
