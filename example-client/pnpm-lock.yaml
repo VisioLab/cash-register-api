@@ -10,6 +10,11 @@ overrides:
   '@simple-git/argv-parser@<2.0.1': 2.0.1
   minimatch@9.0.3: 9.0.9
 
+patchedDependencies:
+  '@asyncapi/generator@3.5.2':
+    hash: a2583196795c0050a4ecdca8efc388a405129c7339d11876287657e1e981a04b
+    path: patches/@asyncapi__generator@3.5.2.patch
+
 importers:
 
   .:
@@ -5654,7 +5659,7 @@ snapshots:
       '@asyncapi/bundler': 1.1.1
       '@asyncapi/converter': 2.0.2(encoding@0.1.13)
       '@asyncapi/diff': 0.6.1
-      '@asyncapi/generator': 3.5.2(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)
+      '@asyncapi/generator': 3.5.2(patch_hash=a2583196795c0050a4ecdca8efc388a405129c7339d11876287657e1e981a04b)(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)
       '@asyncapi/modelina-cli': 5.10.1(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/node@25.9.13)(encoding@0.1.13)
       '@asyncapi/openapi-schema-parser': 3.1.0(@asyncapi/parser@3.6.6(encoding@0.1.13))
       '@asyncapi/optimizer': 2.0.1(@asyncapi/parser@3.6.6(encoding@0.1.13))
@@ -5757,7 +5762,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@asyncapi/generator@3.5.2(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)':
+  '@asyncapi/generator@3.5.2(patch_hash=a2583196795c0050a4ecdca8efc388a405129c7339d11876287657e1e981a04b)(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/babel__core@7.20.5)(@types/node@25.9.13)(encoding@0.1.13)':
     dependencies:
       '@asyncapi/generator-components': 0.9.1(@asyncapi/raml-dt-schema-parser@4.0.24(encoding@0.1.13))(@swc/core@1.15.18)(@types/babel__core@7.20.5)(encoding@0.1.13)
       '@asyncapi/generator-helpers': 1.1.0
